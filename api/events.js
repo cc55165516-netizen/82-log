@@ -1,0 +1,2 @@
+const events=require('../data/events.json');
+module.exports=(req,res)=>{if(req.method!=='GET')return res.status(405).json({error:'GET only'});res.setHeader('Cache-Control','s-maxage=300');res.setHeader('X-Data-Mode','Maintained official-source dataset');return res.status(200).json(events);};
